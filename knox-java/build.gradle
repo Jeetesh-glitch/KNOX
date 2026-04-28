@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'com.knox'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Vosk Speech-to-Text (offline)
+    implementation 'com.alphacephei:vosk:0.3.45'
+    implementation 'net.java.dev.jna:jna:5.7.0'
+
+    // Google Gemini AI SDK
+    implementation 'com.google.genai:google-genai:1.0.0'
+
+    // JSON parsing
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // Testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+javafx {
+    version = '17.0.13'
+    modules = ['javafx.controls', 'javafx.fxml', 'javafx.media']
+}
+
+application {
+    mainClass = 'com.knox.KnoxApp'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Ensure console I/O works when running via Gradle
+run {
+    standardInput = System.in
+}
